@@ -19,6 +19,7 @@ package com.example.android.architecture.blueprints.todoapp.tasks
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -63,6 +64,8 @@ import com.example.android.architecture.blueprints.todoapp.tasks.TasksFilterType
 import com.example.android.architecture.blueprints.todoapp.tasks.TasksFilterType.COMPLETED_TASKS
 import com.example.android.architecture.blueprints.todoapp.util.LoadingContent
 import com.example.android.architecture.blueprints.todoapp.util.TasksTopAppBar
+import androidx.compose.ui.graphics.Color
+import com.example.android.architecture.blueprints.todoapp.data.TaskPriority
 
 @Composable
 fun TasksScreen(
@@ -182,6 +185,13 @@ private fun TaskItem(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
+            .background(
+                color = when (task.priority) {
+                    TaskPriority.HIGH -> Color.Red.copy(alpha = 0.15f)
+                    TaskPriority.MEDIUM -> Color(0xFFFFA500).copy(alpha = 0.15f)
+                    TaskPriority.LOW -> Color.Green.copy(alpha = 0.15f)
+                }
+            )
             .padding(
                 horizontal = dimensionResource(id = R.dimen.horizontal_margin),
                 vertical = dimensionResource(id = R.dimen.list_item_padding),

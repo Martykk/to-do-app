@@ -29,6 +29,7 @@ package com.example.android.architecture.blueprints.todoapp.data
  */
 data class Task(
     val title: String = "",
+    val priority: TaskPriority = TaskPriority.MEDIUM,
     val description: String = "",
     val isCompleted: Boolean = false,
     val id: String,
@@ -42,4 +43,8 @@ data class Task(
 
     val isEmpty
         get() = title.isEmpty() || description.isEmpty()
+}
+
+enum class TaskPriority{
+    HIGH,MEDIUM,LOW
 }

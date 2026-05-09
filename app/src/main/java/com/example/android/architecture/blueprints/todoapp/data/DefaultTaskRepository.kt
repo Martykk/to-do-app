@@ -48,7 +48,7 @@ class DefaultTaskRepository @Inject constructor(
     @ApplicationScope private val scope: CoroutineScope,
 ) : TaskRepository {
 
-    override suspend fun createTask(title: String, description: String): String {
+    override suspend fun createTask(title: String, description: String, priority: TaskPriority): String {
         // ID creation might be a complex operation so it's executed using the supplied
         // coroutine dispatcher
         val taskId = withContext(dispatcher) {
@@ -56,6 +56,7 @@ class DefaultTaskRepository @Inject constructor(
         }
         val task = Task(
             title = title,
+            priority = priority,
             description = description,
             id = taskId,
         )
@@ -64,9 +65,10 @@ class DefaultTaskRepository @Inject constructor(
         return taskId
     }
 
-    override suspend fun updateTask(taskId: String, title: String, description: String) {
+    override suspend fun updateTask(taskId: String, title: String, description: String,priority: TaskPriority) {
         val task = getTask(taskId)?.copy(
             title = title,
+            priority = priority,
             description = description
         ) ?: throw Exception("Task (id $taskId) not found")
 

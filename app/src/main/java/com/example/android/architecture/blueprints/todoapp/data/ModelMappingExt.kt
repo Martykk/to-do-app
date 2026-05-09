@@ -37,6 +37,7 @@ import com.example.android.architecture.blueprints.todoapp.data.source.network.T
 // External to local
 fun Task.toLocal() = LocalTask(
     id = id,
+    priority = priority.name,
     title = title,
     description = description,
     isCompleted = isCompleted,
@@ -47,6 +48,7 @@ fun List<Task>.toLocal() = map(Task::toLocal)
 // Local to External
 fun LocalTask.toExternal() = Task(
     id = id,
+    priority = TaskPriority.valueOf(priority),
     title = title,
     description = description,
     isCompleted = isCompleted,

@@ -18,6 +18,7 @@ package com.example.android.architecture.blueprints.todoapp.data.source.local
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.example.android.architecture.blueprints.todoapp.data.TaskPriority
 
 /**
  * Internal model used to represent a task stored locally in a Room database. This is used inside
@@ -32,6 +33,7 @@ import androidx.room.PrimaryKey
 data class LocalTask(
     @PrimaryKey val id: String,
     var title: String,
+    var priority: String = "MEDIUM",
     var description: String,
     var isCompleted: Boolean,
 )

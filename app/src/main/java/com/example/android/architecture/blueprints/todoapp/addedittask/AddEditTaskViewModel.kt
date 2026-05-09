@@ -21,6 +21,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.android.architecture.blueprints.todoapp.R
 import com.example.android.architecture.blueprints.todoapp.TodoDestinationsArgs
+import com.example.android.architecture.blueprints.todoapp.data.TaskPriority
 import com.example.android.architecture.blueprints.todoapp.data.TaskRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,6 +36,7 @@ import javax.inject.Inject
  */
 data class AddEditTaskUiState(
     val title: String = "",
+    val priority: TaskPriority = TaskPriority.MEDIUM,
     val description: String = "",
     val isTaskCompleted: Boolean = false,
     val isLoading: Boolean = false,
@@ -93,6 +95,12 @@ class AddEditTaskViewModel @Inject constructor(
         }
     }
 
+    fun updatePriority(newPriority: TaskPriority) {
+        _uiState.update {
+            it.copy(priority = newPriority)
+        }
+    }
+
     fun updateDescription(newDescription: String) {
         _uiState.update {
             it.copy(description = newDescription)
@@ -100,7 +108,11 @@ class AddEditTaskViewModel @Inject constructor(
     }
 
     private fun createNewTask() = viewModelScope.launch {
-        taskRepository.createTask(uiState.value.title, uiState.value.description)
+        taskRepository.createTask(
+            uiState.value.title,
+            uiState.value.description,
+            uiState.value.priority
+        )
         _uiState.update {
             it.copy(isTaskSaved = true)
         }
@@ -115,6 +127,7 @@ class AddEditTaskViewModel @Inject constructor(
                 taskId,
                 title = uiState.value.title,
                 description = uiState.value.description,
+                priority = uiState.value.priority
             )
             _uiState.update {
                 it.copy(isTaskSaved = true)
@@ -134,6 +147,7 @@ class AddEditTaskViewModel @Inject constructor(
                             title = task.title,
                             description = task.description,
                             isTaskCompleted = task.isCompleted,
+                            priority = task.priority,
                             isLoading = false
                         )
                     }
